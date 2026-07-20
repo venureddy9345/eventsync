@@ -1,0 +1,80 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<div class="row justify-content-center align-items-center min-vh-75">
+  <div class="col-xl-8 col-lg-10">
+    <div class="auth-card shadow-sm">
+      <div class="auth-side">
+        <div class="auth-copy">
+          <h2>{{ event and 'Edit Event' or 'Create Event' }}</h2>
+          <p class="text-muted">Add or update your event with a simple, polished form—just like the rest of EventSync.</p>
+          <ul class="auth-features">
+            <li>Pick a category and specify the location</li>
+            <li>Schedule event start and end times</li>
+            <li>Control capacity and publication status</li>
+          </ul>
+        </div>
+      </div>
+      <div class="auth-form">
+        <h3>{{ event and 'Edit event details' or 'Create new event' }}</h3>
+        <p class="text-muted">Use the fields below to set up your listing.</p>
+        <form method="post" class="mt-4">
+          <div class="mb-3">
+            <label class="form-label" for="title">Title</label>
+            <input class="form-control" id="title" name="title" required value="{{ event.title if event else '' }}" placeholder="Event title">
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="description">Description</label>
+            <textarea class="form-control" id="description" name="description" rows="4" required placeholder="Describe the event">{{ event.description if event else '' }}</textarea>
+          </div>
+          <div class="row gy-3">
+            <div class="col-md-6">
+              <label class="form-label" for="category">Category</label>
+              <select class="form-select" id="category" name="category" required>
+                <option value="" {% if not event or not event.category %}selected{% endif %}>Choose category</option>
+                <option value="Sports" {% if event and event.category == 'Sports' %}selected{% endif %}>Sports</option>
+                <option value="Dance" {% if event and event.category == 'Dance' %}selected{% endif %}>Dance</option>
+                <option value="Singing" {% if event and event.category == 'Singing' %}selected{% endif %}>Singing</option>
+                <option value="Workshop" {% if event and event.category == 'Workshop' %}selected{% endif %}>Workshop</option>
+                <option value="Seminar" {% if event and event.category == 'Seminar' %}selected{% endif %}>Seminar</option>
+                <option value="Social" {% if event and event.category == 'Social' %}selected{% endif %}>Social</option>
+                <option value="Career" {% if event and event.category == 'Career' %}selected{% endif %}>Career</option>
+                <option value="Wellness" {% if event and event.category == 'Wellness' %}selected{% endif %}>Wellness</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="location">Location</label>
+              <input class="form-control" id="location" name="location" required value="{{ event.location if event else '' }}" placeholder="Location">
+            </div>
+          </div>
+          <div class="row gy-3 mt-3">
+            <div class="col-md-6">
+              <label class="form-label" for="start_datetime">Start</label>
+              <input type="datetime-local" class="form-control" id="start_datetime" name="start_datetime" required value="{{ event.start_datetime.strftime('%Y-%m-%dT%H:%M') if event else '' }}">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="end_datetime">End</label>
+              <input type="datetime-local" class="form-control" id="end_datetime" name="end_datetime" required value="{{ event.end_datetime.strftime('%Y-%m-%dT%H:%M') if event else '' }}">
+            </div>
+          </div>
+          <div class="row gy-3 mt-3">
+            <div class="col-md-4">
+              <label class="form-label" for="capacity">Capacity</label>
+              <input type="number" min="1" class="form-control" id="capacity" name="capacity" required value="{{ event.capacity if event else '' }}" placeholder="Max attendees">
+            </div>
+            <div class="col-md-8">
+              <label class="form-label" for="poster_url">Poster Image URL</label>
+              <input type="url" class="form-control" id="poster_url" name="poster_url" value="{{ event.poster_url if event else '' }}" placeholder="Optional image URL">
+            </div>
+          </div>
+          <div class="form-check form-switch mt-3">
+            <input class="form-check-input" type="checkbox" id="published" name="published" {% if event and event.published %}checked{% endif %}>
+            <label class="form-check-label" for="published">Publish event now</label>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg w-100 mt-4">{{ event and 'Save changes' or 'Create Event' }}</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

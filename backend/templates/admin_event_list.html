@@ -1,0 +1,51 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h1>Manage Events</h1>
+    <p class="text-muted">Edit, publish, or delete campus events and export attendee data.</p>
+  </div>
+  <a class="btn btn-success" href="{{ url_for('main.event_new') }}">Create Event</a>
+</div>
+
+<div class="table-responsive">
+  <table class="table table-hover align-middle">
+    <thead>
+      <tr>
+        <th>Title</th>
+        <th>Date</th>
+        <th>Location</th>
+        <th>Capacity</th>
+        <th>Published</th>
+        <th>Attendees</th>
+        <th class="text-end">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for event in events %}
+        <tr>
+          <td>{{ event.title }}</td>
+          <td>{{ event.start_datetime.strftime('%b %d, %Y %I:%M %p') }}</td>
+          <td>{{ event.location }}</td>
+          <td>{{ event.capacity }}</td>
+          <td>{% if event.published %}<span class="badge bg-success">Yes</span>{% else %}<span class="badge bg-secondary">No</span>{% endif %}</td>
+          <td>{{ event.attendee_count }}</td>
+          <td class="text-end">
+            <a class="btn btn-sm btn-outline-primary" href="{{ url_for('main.event_edit', event_id=event.id) }}">Edit</a>
+            <a class="btn btn-sm btn-outline-success" href="{{ url_for('main.event_detail', event_id=event.id) }}">View</a>
+            <a class="btn btn-sm btn-outline-info" href="{{ url_for('main.event_attendee_export', event_id=event.id) }}">Export</a>
+            <form action="{{ url_for('main.event_delete', event_id=event.id) }}" method="post" class="d-inline">
+              <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('Delete this event?');">Delete</button>
+            </form>
+          </td>
+        </tr>
+      {% else %}
+        <tr>
+          <td colspan="7" class="text-center">No events found.</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

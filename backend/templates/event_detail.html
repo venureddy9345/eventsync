@@ -1,0 +1,45 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<div class="row">
+  <div class="col-lg-8">
+    <div class="card mb-4">
+      {% if event.poster_url %}
+        <img src="{{ event.poster_url }}" class="card-img-top" alt="Event poster">
+      {% endif %}
+      <div class="card-body">
+        <h2>{{ event.title }}</h2>
+        <p class="text-muted">Category: {{ event.category }} | Location: {{ event.location }}</p>
+        <p>{{ event.description }}</p>
+        <p><strong>Starts:</strong> {{ event.start_datetime.strftime('%b %d, %Y %I:%M %p') }}</p>
+        <p><strong>Ends:</strong> {{ event.end_datetime.strftime('%b %d, %Y %I:%M %p') }}</p>
+        <p><strong>Capacity:</strong> {{ event.capacity }}</p>
+        <p><strong>Available spots:</strong> {{ event.available_spots }}</p>
+      </div>
+      <div class="card-footer d-flex flex-column flex-md-row gap-2">
+        {% if current_user.is_authenticated %}
+          {% if registration and not registration.cancelled %}
+            <form method="post" action="{{ url_for('main.event_cancel', event_id=event.id) }}" class="me-2">
+              <button type="submit" class="btn btn-outline-danger">Cancel Registration</button>
+            </form>
+            <a href="{{ url_for('main.registration_qr', registration_id=registration.id) }}" class="btn btn-outline-primary">View QR Code</a>
+          {% elif event.is_full() %}
+            <button class="btn btn-secondary" disabled>Event Full</button>
+          {% else %}
+            <form method="post" action="{{ url_for('main.event_register', event_id=event.id) }}">
+              <button type="submit" class="btn btn-primary">Register</button>
+            </form>
+          {% endif %}
+        {% else %}
+          <a href="{{ url_for('main.login') }}" class="btn btn-primary">Log in to register</a>
+        {% endif %}
+        {% if current_user.is_authenticated and current_user.is_admin %}
+          <a href="{{ url_for('main.event_edit', event_id=event.id) }}" class="btn btn-outline-secondary">Edit Event</a>
+          <a href="{{ url_for('main.event_attendee_export', event_id=event.id) }}" class="btn btn-outline-success">Export Attendees</a>
+          <a href="{{ url_for('main.attendee_validate', event_id=event.id) }}" class="btn btn-outline-info">Validate Attendance</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
