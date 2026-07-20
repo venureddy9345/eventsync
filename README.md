@@ -1,6 +1,6 @@
-# Event Horizon
+# EventSync
 
-Event Horizon is a centralized college event management web application built with Python and Flask. It provides Admin/Organizer and Student workflows for event creation, discovery, registration, and dashboard reporting.
+EventSync is a centralized college event management web application built with Python and Flask. It provides Admin/Organizer and Student workflows for event creation, discovery, registration, and dashboard reporting.
 
 ## Proposed Project Structure
 
